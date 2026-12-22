@@ -281,8 +281,8 @@
               {
                 "group": "Widsley News",
                 "pages": [
-                  "release/news/2026-12-22-callserver-security-desktop-update",
-                  "release/news/2026-12-22-year-end-holiday-notice",
+                  "release/news/callserver-security-desktop-update",
+                  "release/news/year-end-holiday-notice",
                   "release/news/2026-12-17-security-suspension-notice",
                   "release/news/2026-12-07-appointment-kpi-status-date-change",
                   "release/news/2026-11-19-security-suspension-notice",
@@ -369,5 +369,15 @@
       }
     ]
   },
-  "customJs": "/zendesk.js"
+  "customJs": "/zendesk.js",
+  "redirects": [
+    {
+      "source": "/release/news/2026-12-22-callserver-security-desktop-update",
+      "destination": "/release/news/callserver-security-desktop-update"
+    },
+    {
+      "source": "/release/news/2026-12-22-year-end-holiday-notice",
+      "destination": "/release/news/year-end-holiday-notice"
+    }
+  ]
 }
