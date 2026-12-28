@@ -181,6 +181,7 @@
                   "features/advanced/salesforce-integration-new",
                   "features/advanced/salesforce-integration",
                   "features/advanced/hubspot-integration-new",
+                  "features/advanced/slack-integration",
                   "features/advanced/mfa-manual",
                   "features/advanced/passkey-per-device",
                   "ja/features/advanced/deleted-contacts"
