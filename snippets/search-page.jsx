@@ -382,10 +382,40 @@ export const SearchPage = ({ domain, apiKey, pageSize = 50, perPage = 5 }) => {
   const totalPages = Math.ceil(results.length / per);
   const pageItems = results.slice(page * per, page * per + per);
 
+  // 抜粋用に MDX / Markdown の記号を取り除いて読める文章にする。
+  // <Info> などのタグ、**太字**、[リンク](url)、画像、見出し記号、コード記号、表の区切りなどを除去。
+  const stripMdx = (src) => {
+    let s = String(src || "");
+    s = s.replace(/```[^\n]*\n?/g, " "); // コードブロックの区切り
+    s = s.replace(/<!--[\s\S]*?-->/g, " "); // コメント
+    s = s.replace(/!\[[^\]]*\]\([^)]*\)/g, " "); // 画像
+    s = s.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1"); // リンク → 表示テキスト
+    // JSX / HTML タグ。title 属性があれば本文として残す（例: <Step title="ログイン画面を開く">）
+    s = s.replace(/<\/?[A-Za-z][^>]*>/g, (tag) => {
+      const m = tag.match(/\btitle\s*=\s*(?:"([^"]*)"|'([^']*)')/);
+      return m ? ` ${m[1] || m[2] || ""} ` : " ";
+    });
+    s = s.replace(/^\s{0,3}#{1,6}\s+/gm, ""); // 見出し
+    s = s.replace(/^\s*>\s?/gm, ""); // 引用
+    s = s.replace(/^\s*(?:[-*+]|\d+\.)\s+/gm, ""); // 箇条書き・番号付きリスト
+    s = s.replace(/^\s*\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)*\|?\s*$/gm, " "); // 表の区切り行
+    s = s.replace(/\|/g, " "); // 表のセル区切り
+    s = s.replace(/(\*\*|__)(.+?)\1/g, "$2"); // 太字
+    s = s.replace(/(^|[^\w*])\*(?!\s)([^*\n]+?)\*(?!\w)/g, "$1$2"); // 斜体
+    s = s.replace(/`([^`]*)`/g, "$1"); // インラインコード
+    s = s.replace(/\*{2,}|_{2,}/g, ""); // 対になっていない強調記号の残り
+    s = s.replace(/&nbsp;|&#x20;|&#32;/gi, " ");
+    s = s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+    s = s.replace(/\\?&#x?[0-9A-Za-z]+;/g, " "); // その他の文字参照（移行時に壊れた &#xNAN; なども）
+    s = s.replace(/\\([\\`*_{}\[\]()#+\-.!<>|~])/g, "$1"); // エスケープ（\_ や \< など）
+    s = s.replace(/\\/g, ""); // 行末の改行用など、残ったバックスラッシュ
+    return s.replace(/\s+/g, " ").trim();
+  };
+
   // 本文を一定長で切り詰め、続きがあれば「続きを読む」リンクを付ける
   const SNIPPET_LEN = 140;
   const renderSnippet = (item) => {
-    const full = String(item.content || "");
+    const full = stripMdx(item.content);
     const truncated = full.length > SNIPPET_LEN;
     const shown = truncated ? full.slice(0, SNIPPET_LEN).trimEnd() : full;
     return (

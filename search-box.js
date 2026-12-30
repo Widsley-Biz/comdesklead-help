@@ -5,7 +5,7 @@
 (function () {
   // TODO(owner): search.mdx と同じ値に。domain=Mintlify識別子、apiKey="mint_dsc_..."（public）。
   var DOMAIN = "comdesk";
-  var API_KEY = "mint_dsc_FHVBqXjEdvxEVygDpnwXsW";
+  var API_KEY = "mint_dsc_4CAoMFhLmxJyZuHq6tA4cU";
   var FETCH = 50;   // API から取得する候補数
   var PER = 6;      // ドロップダウン 1ページの表示数
 

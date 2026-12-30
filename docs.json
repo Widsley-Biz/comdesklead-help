@@ -52,7 +52,9 @@
                   "guide/user/13556859672217",
                   "guide/user/13557435667993",
                   "guide/user/32814562359449",
-                  "guide/user/mac-de"
+                  "guide/user/mac-de",
+                  "guide/user/app-update",
+                  "guide/user/release-bell"
                 ]
               },
               {
@@ -179,7 +181,9 @@
                   "features/advanced/salesforce-integration-new",
                   "features/advanced/salesforce-integration",
                   "features/advanced/hubspot-integration-new",
+                  "features/advanced/slack-integration",
                   "features/advanced/mfa-manual",
+                  "features/advanced/passkey-per-device",
                   "ja/features/advanced/deleted-contacts"
                 ]
               }
@@ -260,6 +264,8 @@
               {
                 "group": "リリースノート",
                 "pages": [
+                  "release/notes/2026-12-23-release-notes",
+                  "release/notes/2026-12-09-release-notes",
                   "release/notes/2026-11-26-release-notes",
                   "release/notes/2026-11-11-release-notes",
                   "release/notes/2026-09-30-release-notes",
@@ -277,6 +283,10 @@
               {
                 "group": "Widsley News",
                 "pages": [
+                  "release/news/callserver-security-desktop-update",
+                  "release/news/year-end-holiday-notice",
+                  "release/news/2026-12-17-security-suspension-notice",
+                  "release/news/2026-12-07-appointment-kpi-status-date-change",
                   "release/news/2026-11-19-security-suspension-notice",
                   "release/notes/2026-12-23-appointment-kpi-status",
                   "release/news/2026-11-10-security-suspension-notice",
@@ -361,5 +371,15 @@
       }
     ]
   },
-  "customJs": "/zendesk.js"
+  "customJs": "/zendesk.js",
+  "redirects": [
+    {
+      "source": "/release/news/2026-12-22-callserver-security-desktop-update",
+      "destination": "/release/news/callserver-security-desktop-update"
+    },
+    {
+      "source": "/release/news/2026-12-22-year-end-holiday-notice",
+      "destination": "/release/news/year-end-holiday-notice"
+    }
+  ]
 }
